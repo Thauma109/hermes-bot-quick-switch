@@ -1,5 +1,6 @@
 # AGENTS.md
 
+Profile: general
 Zero-dependency standalone Hermes Desktop plugin that intercepts `⌘1`–`⌘9` / `Ctrl+1`–`Ctrl+9` in capture phase to switch bots directly (host provides `@hermes/plugin-sdk`, `react`, `react/jsx-runtime`; Node 22+ for local verification).
 
 ## Repository Map
@@ -25,3 +26,4 @@ node scripts/verify.mjs   # Full Boot & Verify (syntax, manifest, guards, toggle
 
 - Before non-trivial edits, align in 3 lines (goal, scope, verify command); keep edits narrow and run `node scripts/verify.mjs`.
 - On any bug fix, extract the implicit invariant into a Property/Guard Test in `scripts/verify.mjs`; avoid filler comments that restate code.
+- Before committing or opening a PR, run `ship-gate` (fresh-context blind review + deterministic checks + local commit; push only after explicit approval).
